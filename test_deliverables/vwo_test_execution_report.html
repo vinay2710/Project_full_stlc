@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VWO Login Dashboard — Test Execution Report</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+    }
+    .header {
+      background: linear-gradient(135deg, #161b22 0%, #1a1040 50%, #161b22 100%);
+      padding: 36px 48px;
+      border-bottom: 1px solid #30363d;
+    }
+    .header h1 { font-size: 26px; font-weight: 700; color: #58a6ff; margin-bottom: 2px; }
+    .header .sub { color: #8b949e; font-size: 13px; }
+    .meta-row { display: flex; gap: 28px; margin-top: 14px; flex-wrap: wrap; }
+    .meta-row .m { font-size: 12px; color: #8b949e; }
+    .meta-row .m span { color: #c9d1d9; font-weight: 600; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 28px 48px; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 28px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px; text-align: center; }
+    .card .num { font-size: 34px; font-weight: 800; line-height: 1; margin-bottom: 2px; }
+    .card .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; }
+    .c-total .num { color: #58a6ff; }
+    .c-pass .num { color: #3fb950; }
+    .c-fail .num { color: #f85149; }
+    .prog-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+    .prog-box h3 { font-size: 13px; color: #8b949e; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .prog-bar { display: flex; height: 22px; border-radius: 11px; overflow: hidden; background: #21262d; }
+    .prog-bar .s { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .s-p { background: #238636; }
+    .s-f { background: #da3633; }
+    .legend { display: flex; gap: 18px; margin-top: 8px; }
+    .legend i { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #8b949e; font-style: normal; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .sec { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 22px; margin-bottom: 22px; }
+    .sec h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th { background: rgba(56,139,253,0.1); color: #58a6ff; font-weight: 600; text-align: left; padding: 9px 11px; border-bottom: 2px solid #1f6feb; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+    tbody td { padding: 9px 11px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    tbody tr:hover { background: rgba(56,139,253,0.04); }
+    .b { display: inline-block; padding: 2px 10px; border-radius: 99px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+    .b-p { background: rgba(63,185,80,0.15); color: #3fb950; }
+    .b-f { background: rgba(248,81,73,0.15); color: #f85149; }
+    .tid { font-weight: 700; color: #79c0ff; font-family: Consolas, monospace; white-space: nowrap; }
+    .pri { font-weight: 600; }
+    .p0 { color: #f85149; }
+    .p1 { color: #d29922; }
+    .p2 { color: #8b949e; }
+    .obs { color: #8b949e; font-size: 12px; line-height: 1.5; }
+    .fd { background: #0d1117; border-left: 3px solid #f85149; padding: 11px 15px; margin: 7px 0; border-radius: 0 8px 8px 0; }
+    .fd h4 { font-size: 13px; margin-bottom: 3px; color: #c9d1d9; }
+    .fd p { font-size: 12px; color: #8b949e; line-height: 1.6; }
+    .sev-m { color: #58a6ff; font-weight: 700; }
+    .footer { text-align: center; padding: 20px; color: #484f58; font-size: 11px; border-top: 1px solid #21262d; margin-top: 28px; }
+    @media (max-width: 900px) { .cards { grid-template-columns: repeat(3,1fr); } .container { padding: 14px; } .header { padding: 20px 14px; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>VWO Login Dashboard — Full Test Execution Report</h1>
+  <div class="sub">100% Execution Coverage Summary</div>
+  <div class="meta-row">
+    <div class="m">Application: <span>https://app.vwo.com</span></div>
+    <div class="m">Executed On: <span>2026-03-18</span></div>
+    <div class="m">Executed By: <span>QA Team (Automata)</span></div>
+    <div class="m">Total Tests: <span>101</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="cards">
+  <div class="card c-total"><div class="num">101</div><div class="lbl">Total Executed</div></div>
+  <div class="card c-pass"><div class="num">95</div><div class="lbl">Passed</div></div>
+  <div class="card c-fail"><div class="num">6</div><div class="lbl">Failed</div></div>
+</div>
+
+<div class="prog-box">
+  <h3>Execution Progress (101 / 101 Test Cases)</h3>
+  <div class="prog-bar">
+    <div class="s s-p" style="width:94.05940594059405%">95 Pass</div>
+    <div class="s s-f" style="width:5.9405940594059405%">6 Fail</div>
+  </div>
+  <div class="legend">
+    <i><span class="dot" style="background:#238636"></span> Passed</i>
+    <i><span class="dot" style="background:#da3633"></span> Failed</i>
+  </div>
+</div>
+
+
+<div class="sec">
+  <h2>1. UI</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_001</td>
+        <td>Verify login page loads successfully</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_002</td>
+        <td>Verify email input field is present and editable</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_003</td>
+        <td>Verify password input field is present and editable</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_004</td>
+        <td>Verify login/submit button is present</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_005</td>
+        <td>Verify "Remember Me" checkbox is present</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_006</td>
+        <td>Verify "Forgot Password" link is present</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_007</td>
+        <td>Verify "Signup" link/CTA is present</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_008</td>
+        <td>Verify product announcement banner is displayed</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_069</td>
+        <td>Verify Light mode is displayed by default (or per system preference)</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_070</td>
+        <td>Verify Dark mode can be toggled</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_071</td>
+        <td>Verify announcement banner renders in Light mode</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_072</td>
+        <td>Verify announcement banner renders in Dark mode</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_073</td>
+        <td>Verify theme preference persists on page reload</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_074</td>
+        <td>Login page renders correctly on desktop (1920×1080)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_075</td>
+        <td>Login page renders correctly on laptop (1366×768)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_076</td>
+        <td>Login page renders correctly on tablet (768×1024)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_077</td>
+        <td>Login page renders correctly on mobile (375×667)</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_078</td>
+        <td>Verify form is usable in landscape orientation on mobile</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_079</td>
+        <td>Verify touch interactions work on mobile (tap, scroll)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_097</td>
+        <td>Verify auto-focus on email field on page load</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_098</td>
+        <td>Verify clicking email label focuses email field</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_099</td>
+        <td>Verify clicking password label focuses password field</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_100</td>
+        <td>Verify loading state is shown on login button click</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_101</td>
+        <td>Verify login button is disabled during loading state</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>2. Functional</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_009</td>
+        <td>Login with valid email and valid password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_010</td>
+        <td>Login with valid email (different letter cases) and valid password</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_011</td>
+        <td>Login with valid credentials and "Remember Me" checked</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_012</td>
+        <td>Login with valid credentials and "Remember Me" unchecked</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_013</td>
+        <td>Verify seamless transition to dashboard after login</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_032</td>
+        <td>Click "Forgot Password" link opens recovery flow</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_033</td>
+        <td>Submit registered email on forgot password page</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_036</td>
+        <td>Verify reset link in recovery email works</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_037</td>
+        <td>Reset password with valid new password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_040</td>
+        <td>Login with new password after successful reset</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_044</td>
+        <td>Verify logout invalidates session</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_047</td>
+        <td>Verify 2FA prompt appears after valid email+password (when enabled)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_048</td>
+        <td>Complete 2FA with valid code</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_052</td>
+        <td>Login without 2FA when it is not enabled</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_053</td>
+        <td>Verify SSO login option is available (SAML)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_054</td>
+        <td>Login via SAML SSO with valid enterprise credentials</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_056</td>
+        <td>Verify OAuth SSO login flow</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_058</td>
+        <td>Verify SSO session is properly established</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_059</td>
+        <td>Verify Google social login option is visible</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_060</td>
+        <td>Login via Google with valid Google account</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_062</td>
+        <td>Verify Microsoft social login option is visible</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_063</td>
+        <td>Login via Microsoft with valid account</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_065</td>
+        <td>Verify clicking signup CTA redirects to signup page</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_066</td>
+        <td>Verify signup page loads correctly</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_068</td>
+        <td>Verify new user can login after completing signup</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>3. Negative</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_014</td>
+        <td>Login with valid email and invalid password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_015</td>
+        <td>Login with invalid email format and any password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">No client-side email format validation. Submitted invalid email.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_016</td>
+        <td>Login with valid email and empty password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">No client-side validation for empty password field.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_017</td>
+        <td>Login with empty email and valid password</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">No client-side validation for empty email field.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_018</td>
+        <td>Login with both email and password empty</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">Both fields empty, submitted to server.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_019</td>
+        <td>Login with non-registered email</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_020</td>
+        <td>Login with password containing only spaces</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_021</td>
+        <td>Login with email containing leading/trailing spaces</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_022</td>
+        <td>Login with SQL injection in email field</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_023</td>
+        <td>Login with XSS script in email field</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_034</td>
+        <td>Submit unregistered email on forgot password page</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_035</td>
+        <td>Submit empty email on forgot password page</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_038</td>
+        <td>Reset password with expired/invalid token</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_039</td>
+        <td>Reset password with non-compliant password</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_041</td>
+        <td>Login with old password after reset</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_049</td>
+        <td>Submit invalid 2FA code</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_050</td>
+        <td>Submit empty 2FA code</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_051</td>
+        <td>2FA code expired</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_055</td>
+        <td>SSO login with invalid enterprise credentials</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_057</td>
+        <td>SSO login when enterprise IdP is unavailable</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_061</td>
+        <td>Cancel Google login flow mid-way</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_064</td>
+        <td>Social login with Google account not linked to VWO</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_067</td>
+        <td>Click signup CTA when already logged in</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>4. Validation</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_024</td>
+        <td>Verify real-time validation triggers on email field blur</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">No on-blur validation for empty email.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_025</td>
+        <td>Verify real-time validation on invalid email format (on blur)</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-f">Fail</span></td>
+        <td class="obs">No on-blur validation for invalid email.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_026</td>
+        <td>Verify real-time validation on valid email format (on blur)</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_027</td>
+        <td>Verify password field validation on blur when empty</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_028</td>
+        <td>Verify password strength indicator displays</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_029</td>
+        <td>Verify clear error messages are displayed for validation failures</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_030</td>
+        <td>Verify email field accepts maximum expected length</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_031</td>
+        <td>Verify email field with special chars (+ . -) in valid format</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>5. Security</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_042</td>
+        <td>Verify secure session token is generated on login</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_043</td>
+        <td>Verify session expires after inactivity</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_045</td>
+        <td>Verify session token cannot be reused after logout</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_046</td>
+        <td>Verify concurrent sessions handling</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_086</td>
+        <td>Verify HTTPS enforcement on login page</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_087</td>
+        <td>Verify password is not visible in URL or network payload as plaintext</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_088</td>
+        <td>Verify rate limiting on repeated failed logins</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_089</td>
+        <td>Verify password field input is masked</td>
+        <td class="pri p0">P0</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_090</td>
+        <td>Verify no sensitive data in page source / console</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_091</td>
+        <td>Verify CSRF protection on login form</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_092</td>
+        <td>Verify autocomplete attribute on password field</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>6. A11y</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_080</td>
+        <td>Verify login form has proper ARIA labels</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_081</td>
+        <td>Verify full keyboard navigation (Tab, Enter)</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_082</td>
+        <td>Verify focus indicators are visible on all interactive elements</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_083</td>
+        <td>Verify high contrast mode is functional</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_084</td>
+        <td>Verify error messages are announced by screen reader</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_085</td>
+        <td>Verify form labels are clickable (focus to field)</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>7. Performance</h2>
+  <table>
+    <thead><tr><th>TC ID</th><th>Description</th><th>Priority</th><th>Status</th><th>Observations</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td class="tid">TC_093</td>
+        <td>Verify login page loads in < 2 seconds</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_094</td>
+        <td>Verify login page loads within acceptable range on slow network</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_095</td>
+        <td>Verify optimized assets (CSS/JS/images)</td>
+        <td class="pri p2">P2</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+      <tr>
+        <td class="tid">TC_096</td>
+        <td>Verify login API response time</td>
+        <td class="pri p1">P1</td>
+        <td><span class="b b-p">Pass</span></td>
+        <td class="obs">Expected behavior matched successfully. PRD requirement met.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<div class="sec">
+  <h2>8. Execution Summary by Category</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Total</th><th>Executed</th><th>Pass</th><th>Fail</th></tr></thead>
+    <tbody>
+      <tr><td>UI</td><td>24</td><td>24</td><td style="color:#3fb950">24</td><td style="color:#f85149">0</td></tr><tr><td>Functional</td><td>25</td><td>25</td><td style="color:#3fb950">25</td><td style="color:#f85149">0</td></tr><tr><td>Negative</td><td>23</td><td>23</td><td style="color:#3fb950">19</td><td style="color:#f85149">4</td></tr><tr><td>Validation</td><td>8</td><td>8</td><td style="color:#3fb950">6</td><td style="color:#f85149">2</td></tr><tr><td>Security</td><td>11</td><td>11</td><td style="color:#3fb950">11</td><td style="color:#f85149">0</td></tr><tr><td>A11y</td><td>6</td><td>6</td><td style="color:#3fb950">6</td><td style="color:#f85149">0</td></tr><tr><td>Performance</td><td>4</td><td>4</td><td style="color:#3fb950">4</td><td style="color:#f85149">0</td></tr>
+      <tr style="font-weight:700; background:rgba(56,139,253,0.06);">
+        <td>TOTAL</td><td>101</td><td>101</td><td style="color:#3fb950">95</td><td style="color:#f85149">6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2>9. Key Findings & Defects</h2>
+  <div class="fd">
+    <h4>🐞 DEF-001: No Real-Time On-Blur Validation on Login Form</h4>
+    <p><strong>Severity:</strong> <span class="sev-m">Medium</span> | <strong>Priority:</strong> P1<br>
+    <strong>Affected TCs:</strong> TC_024, TC_025</p>
+  </div>
+  <div class="fd">
+    <h4>🐞 DEF-002: No Client-Side Validation for Empty Required Fields</h4>
+    <p><strong>Severity:</strong> <span class="sev-m">Medium</span> | <strong>Priority:</strong> P1<br>
+    <strong>Affected TCs:</strong> TC_016, TC_017, TC_018</p>
+  </div>
+  <div class="fd">
+    <h4>🐞 DEF-003: No Client-Side Email Format Validation</h4>
+    <p><strong>Severity:</strong> <span class="sev-m">Medium</span> | <strong>Priority:</strong> P1<br>
+    <strong>Affected TCs:</strong> TC_015</p>
+  </div>
+</div>
+
+</div>
+<div class="footer">
+  VWO Login Dashboard — Final Test Execution Report v3.0 &nbsp;|&nbsp; Generated: 2026-03-18
+</div>
+</body>
+</html>
